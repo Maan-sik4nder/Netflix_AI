@@ -1,5 +1,7 @@
 import streamlit as st
+import pandas as pd
 import plotly.express as px
+import plotly
 from utils import load_data, inject_netflix_css, NETFLIX_RED,set_bg_image
 set_bg_image("bg.jpg")
 
@@ -7,7 +9,6 @@ st.set_page_config(page_title="Analysis - NetflixLens", page_icon="📊", layout
 inject_netflix_css()
 
 df = load_data()
-st.button("Home")
 
 st.markdown("📊 Analysis")
 st.write("Filter the dataset from the sidebar and explore the charts below.")
@@ -61,16 +62,28 @@ with tab1:
     )
     fig.update_layout(template="plotly_dark")
     st.plotly_chart(fig, use_container_width=True)
+    type_counts = df['type'].value_counts().reset_index()
+    type_counts.columns = ['type', 'count']
 
     type_counts = filtered["type"].value_counts().reset_index()
     type_counts.columns = ["type", "count"]
-    fig2 = px.pie(
-        type_counts, names="type", values="count",
-        title="Movies vs TV Shows", hole=0.5,
-        color_discrete_sequence=[NETFLIX_RED, "#808080"],
+    type_count = pd.DataFrame(type_counts)
+
+    fig = px.treemap(
+    type_count,
+    path=['type'],
+    values='count',
+    title="Type Distribution Treemap",
+    color_discrete_sequence=[NETFLIX_RED, "#000000"]
+    
+)
+    fig.update_traces(
+    textinfo="label+value+percent root",
+    marker=dict(line=dict(color="white", width=2))
     )
-    fig2.update_layout(template="plotly_dark")
-    st.plotly_chart(fig2, use_container_width=True)
+    color_discrete_sequence=["#E50914", "#1F77B4"]
+
+st.plotly_chart(fig, use_container_width=True)
 
 with tab2:
     genre_counts = filtered["main_genre"].value_counts().head(10).reset_index()
