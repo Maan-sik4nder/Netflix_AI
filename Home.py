@@ -1,11 +1,12 @@
 import streamlit as st
 from utils import load_data ,NETFLIX_RED,set_bg_image,inject_netflix_css
+from spalsh import show_splash
 
 set_bg_image("bg.jpg")
 
 st.set_page_config(page_title="NetflixLens", page_icon="🔍", layout="wide")
 inject_netflix_css()
-
+show_splash("NetflixLens") 
 df = load_data()
 
 st.markdown(
@@ -21,6 +22,7 @@ st.divider()
 
 # ---- Quick stats cards ----
 col1, col2, col3, col4 = st.columns(4)
+
 
 total_titles = len(df)
 total_movies = (df["type"] == "Movie").sum()
@@ -65,10 +67,27 @@ card_style = """
     flex-direction: column;
     justify-content: space-between;
 """
+st.markdown("""
+<style>
+.netflix-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.netflix-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
+    cursor: pointer;
+}
+.markdown:hover{
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
+    cursor: pointer;
+}
+</style>
+""", unsafe_allow_html=True)
 
 with col1:
     st.markdown(f"""
-        <div style="{card_style}">
+        <div  class="netflix-card" style="{card_style}">
             <div>
                 <h4 style="color:white; margin:0;">📊 Deep Analysis</h4>
                 <p style="color:#aaa; font-size:14px;">Explore trends, genres, ratings and countries with interactive charts.</p>
@@ -79,10 +98,10 @@ with col1:
 
 with col2:
     st.markdown(f"""
-        <div style="{card_style}">
+        <div class="netflix-card" style="{card_style}">
             <div>
                 <h4 style="color:white; margin:0;">🔍 Search Titles</h4>
-                <p style="color:#aaa; font-size:14px;">Find any movie or TV show instantly with our smart search feature.</p>
+                <p style="color:#aaa; font-size:14px;">Find any movie or TV show with our smart search feature.</p>
             </div>
             <div style="text-align:right; font-size:36px;">🍿</div>
         </div>
@@ -90,7 +109,7 @@ with col2:
 
 with col3:
     st.markdown(f"""
-        <div style="{card_style}">
+        <div class="netflix-card" style="{card_style}">
             <div>
                 <h4 style="color:white; margin:0;">🌍 Global View</h4>
                 <p style="color:#aaa; font-size:14px;">See which countries produce the most content with a world map.</p>
@@ -101,15 +120,14 @@ with col3:
 
 with col4:
     st.markdown(f"""
-        <div style="{card_style}">
+        <div class="netflix-card" style="{card_style}">
             <div>
                 <h4  style="color:white; margin:0;)><a  href="st.page_link("pages/1🔍Analysis.py",label="goto analysis tab">🎲 Surprise Me</a></h4>
                 <p style="color:#aaa; font-size:14px;">Get a random title recommendation with one click.</p>
             </div>
             <div style="text-align:right; font-size:36px;">🎬</div>
-        </div>]
+        </div>
 
     """, unsafe_allow_html=True
     
     )
-   

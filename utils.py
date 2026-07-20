@@ -2,7 +2,6 @@ import pandas as pd
 import streamlit as st
 import base64
 
-
 NETFLIX_RED = "#E50914"
 NETFLIX_BLACK = "#141414"
 
@@ -22,7 +21,6 @@ def set_bg_image(image_file):
         }}
         </style>
     """, unsafe_allow_html=True)
-
 
 
 @st.cache_data
@@ -46,6 +44,9 @@ def load_data():
     df["main_genre"] = df["listed_in"].apply(lambda x: x.split(",")[0].strip())
 
     return df
+
+
+
 
 
 def inject_netflix_css():
